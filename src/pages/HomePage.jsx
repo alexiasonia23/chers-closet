@@ -241,7 +241,7 @@ function DemoDialog({ onClose, onUpload }) {
           userSelect: 'none',
         }}
       >
-        <span style={{ fontWeight: 400, fontSize: 18, color: '#111' }}>Hello from Sophia</span>
+        <span style={{ fontWeight: 400, fontSize: 18, color: '#111' }}>Hello from Alexia & Irina!!</span>
         <button
           onClick={onClose}
           style={{
@@ -261,7 +261,7 @@ function DemoDialog({ onClose, onUpload }) {
       {showBody && (
         <div style={{ backgroundColor: '#fdf6ed', padding: '20px 20px 28px' }}>
           <p style={{ fontWeight: 400, fontSize: 18, color: '#111', lineHeight: 1.5, margin: '0 0 20px' }}>
-            Welcome to my demo mode closet! Try things on and play around. Nothing breaks and nothing saves.{' '}
+            Welcome to our demo mode closet! Try things on and play around. Nothing breaks and nothing saves.{' '}
             <a
               href="http://studiosophy.com/blog/2026/2/25/i-built-chers-closet-from-clueless"
               target="_blank"
