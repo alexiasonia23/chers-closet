@@ -261,16 +261,7 @@ function DemoDialog({ onClose, onUpload }) {
       {showBody && (
         <div style={{ backgroundColor: '#fdf6ed', padding: '20px 20px 28px' }}>
           <p style={{ fontWeight: 400, fontSize: 18, color: '#111', lineHeight: 1.5, margin: '0 0 20px' }}>
-            Welcome to our demo mode closet! Try things on and play around. Nothing breaks and nothing saves.{' '}
-            <a
-              href="http://studiosophy.com/blog/2026/2/25/i-built-chers-closet-from-clueless"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: '#111', fontWeight: 400, textDecoration: 'underline' }}
-            >
-              Learn more
-            </a>
-            {' '}about this project.
+            Welcome to our demo mode closet! Try things on and play around. Nothing breaks and nothing saves.
           </p>
           <div style={{ display: 'flex', gap: 10 }}>
             <button
