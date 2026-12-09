@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+}
+
+.hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes hangerSway {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(10deg); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes tileDissolve {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes dialogAppear {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes navSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes confettiBurst {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  80%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-70px) rotate(540deg) scale(0.2); }
+}
+
+@keyframes sparkleFloat {
+  0%   { transform: translateY(0px) scale(1);   opacity: 0.5; }
+  50%  { transform: translateY(-8px) scale(1.1); opacity: 1;   }
+  100% { transform: translateY(0px) scale(1);   opacity: 0.5; }
+}
