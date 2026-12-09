@@ -571,15 +571,14 @@ function ConfettiBlast({ trigger }) {
 function MagicFlatLay({ resultItems }) {
   if (!resultItems || resultItems.length === 0) return null
 
-  // Assign items to display zones based on category priority
-  const outerwear  = resultItems.filter(i => i.category === 'outerwear')
-  const tops       = resultItems.filter(i => i.category === 'top')
-  const bottoms    = resultItems.filter(i => i.category === 'bottom')
-  const dresses    = resultItems.filter(i => i.category === 'dress')
-  const jumpsuits  = resultItems.filter(i => i.category === 'jumpsuit')
-  const swimwear   = resultItems.filter(i => i.category === 'swimwear')
-  const shoes      = resultItems.filter(i => i.category === 'shoes')
-  const accessories= resultItems.filter(i => i.category === 'accessory')
+  const outerwear   = resultItems.filter(i => i.category === 'outerwear')
+  const tops        = resultItems.filter(i => i.category === 'top')
+  const bottoms     = resultItems.filter(i => i.category === 'bottom')
+  const dresses     = resultItems.filter(i => i.category === 'dress')
+  const jumpsuits   = resultItems.filter(i => i.category === 'jumpsuit')
+  const swimwear    = resultItems.filter(i => i.category === 'swimwear')
+  const shoes       = resultItems.filter(i => i.category === 'shoes')
+  const accessories = resultItems.filter(i => i.category === 'accessory')
 
   const positioned = []
 
@@ -587,41 +586,41 @@ function MagicFlatLay({ resultItems }) {
   const hasLeft  = outerwear.length > 0 || tops.length > 0
   const hasRight = bottoms.length > 0
 
-  const W = 60  // uniform width for all items
+  const W = 46 // lățime mai compactă ca să încapă toate în canvas
 
-  // ── Upper area ──
   if (hasCenterPiece) {
     ;[...dresses, ...jumpsuits, ...swimwear].forEach((item, i) => {
-      positioned.push({ item, l: 20 + i * 6, t: 2, w: W })
+      positioned.push({ item, l: 24 + i * 5, t: 2, w: W })
     })
-    // Outerwear/top flanking left, slightly overlapping
     ;[...outerwear, ...tops].forEach((item, i) => {
-      positioned.push({ item, l: 2 + i * 6, t: 4 + i * 4, w: W })
+      positioned.push({ item, l: 3 + i * 5, t: 4 + i * 3, w: W - 4 })
     })
   } else if (hasLeft && hasRight) {
-    // Two-column: left ~0-60%, right ~38-98%
     ;[...outerwear, ...tops].forEach((item, i) => {
-      positioned.push({ item, l: 2 + i * 6, t: 2 + i * 4, w: W })
+      positioned.push({ item, l: 3 + i * 5, t: 2 + i * 3, w: W })
     })
     bottoms.forEach((item, i) => {
-      positioned.push({ item, l: 38 - i * 4, t: 2 + i * 4, w: W })
+      positioned.push({ item, l: 48 - i * 4, t: 2 + i * 3, w: W })
     })
   } else if (hasLeft) {
     ;[...outerwear, ...tops].forEach((item, i) => {
-      positioned.push({ item, l: 20 + i * 6, t: 2 + i * 4, w: W })
+      positioned.push({ item, l: 24 + i * 5, t: 2 + i * 3, w: W })
     })
   } else if (hasRight) {
     bottoms.forEach((item, i) => {
-      positioned.push({ item, l: 20 + i * 6, t: 2 + i * 4, w: W })
+      positioned.push({ item, l: 24 + i * 5, t: 2 + i * 3, w: W })
     })
   }
 
-  // ── Bottom row: evenly spread, staggered slightly ──
+  // Rândul de jos: pantofi + accesorii mai mici, mai sus ca să nu iasă din chenar
   const bottomItems = [...shoes, ...accessories]
-  const step = bottomItems.length > 1 ? Math.min(38, (100 - W) / (bottomItems.length - 1)) : 0
-  const startL = bottomItems.length > 1 ? (100 - W - step * (bottomItems.length - 1)) / 2 : 20
+  const bw = 34
+  const step = bottomItems.length > 1 ? Math.min(28, (92 - bw) / (bottomItems.length - 1)) : 0
+  const startL = bottomItems.length > 1
+    ? (100 - bw - step * (bottomItems.length - 1)) / 2
+    : 33
   bottomItems.forEach((item, i) => {
-    positioned.push({ item, l: startL + i * step, t: 63 + (i % 2) * 3, w: W })
+    positioned.push({ item, l: startL + i * step, t: 54 + (i % 2) * 3, w: bw })
   })
 
   return (
@@ -636,6 +635,7 @@ function MagicFlatLay({ resultItems }) {
             left: `${l}%`,
             top: `${t}%`,
             width: `${w}%`,
+            maxHeight: '46%',
             objectFit: 'contain',
           }}
         />
