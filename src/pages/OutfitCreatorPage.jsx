@@ -822,6 +822,13 @@ export default function OutfitCreatorPage() {
     setMagicResult(null)
     setSaved(false)
 
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY
+    if (!apiKey) {
+      console.error('[Magic Build] Missing VITE_GEMINI_API_KEY')
+      setMagicStatus('error')
+      return
+    }
+
     const availableItems = pickableItems.map(({ id, name, category, subcategory, colors, seasons, fit, tags, notes }) => ({
       id, name, category, subcategory, colors, seasons, fit, tags, notes,
     }))
@@ -830,32 +837,41 @@ export default function OutfitCreatorPage() {
 Available items: ${JSON.stringify(availableItems)}`
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': import.meta.env.VITE_ANTHROPIC_API_KEY,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
-          max_tokens: 1000,
-          system: MAGIC_SYSTEM_PROMPT,
-          messages: [{ role: 'user', content: userMessage }],
+          systemInstruction: {
+            parts: [{ text: MAGIC_SYSTEM_PROMPT }],
+          },
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: userMessage }],
+            },
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+          },
         }),
       })
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => ({}))
-        console.error('[Magic Build] API error body:', errBody)
+        console.error('[Magic Build] Gemini API error body:', errBody)
         throw new Error(`API error: ${response.status}`)
       }
 
       const data = await response.json()
-      const text = data.content[0].text
-      const parsed = parseMagicResponse(text)
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text
+      if (!text) {
+        throw new Error('Empty response from Gemini')
+      }
 
+      const parsed = parseMagicResponse(text)
       setMagicResult(parsed)
       setMagicStatus('result')
     } catch (err) {
