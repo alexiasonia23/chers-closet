@@ -2,7 +2,8 @@
 
 A digital wardrobe app inspired by the virtual closet scene in *Clueless*. Browse 267 illustrated clothing items, build outfits manually or with AI, plan packing lists for trips, and watch your wardrobe float by in screensaver mode.
 
-**[Live demo →](https://chers-closet-by-sophia.vercel.app/)**
+**[Where our idea came from, beautiful cult classic movie →](https://www.youtube.com/watch?v=XNDubWJU0aU)**
+**[Live demo of our project →](https://chers-closet-by-sophia.vercel.app/)**
 
 ---
 
@@ -60,6 +61,3 @@ VITE_ANTHROPIC_API_KEY=your-key-here
 
 ---
 
-## About
-
-Designed and built by [Sophia Liu](http://studiosophy.com) · [Read the case study](http://studiosophy.com/blog/2026/2/25/i-built-chers-closet-from-clueless)
